@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Convierte texto en Markdown estructurado de forma local." />
+    <title>Texto a Markdown</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Texto a Markdown, inicio">
+          <span class="brand-mark" aria-hidden="true">M↓</span>
+          <span>Texto a Markdown</span>
+        </a>
+        <p class="local-note"><span aria-hidden="true">●</span> Funciona en tu navegador. Nada se envía.</p>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">CONVERSOR LOCAL</p>
+        <h1 id="page-title">Convierte notas sueltas<br />en documentos claros.</h1>
+        <p class="intro-copy">Pega cualquier texto, ordénalo en segundos y cópialo en Markdown. Elige inglés si prefieres encabezados más cortos.</p>
+      </section>
+
+      <section class="workspace" aria-label="Conversor de texto a Markdown">
+        <div class="toolbar">
+          <div class="language-control">
+            <span class="control-label">Idioma de salida</span>
+            <div class="segmented" role="group" aria-label="Idioma de salida">
+              <button class="lang-btn active" type="button" data-language="es" aria-pressed="true">Español</button>
+              <button class="lang-btn" type="button" data-language="en" aria-pressed="false">English</button>
+            </div>
+          </div>
+          <label class="format-control">
+            <span class="control-label">Formato</span>
+            <select id="formatMode">
+              <option value="smart">Estructura inteligente</option>
+              <option value="simple">Solo párrafos y listas</option>
+            </select>
+          </label>
+          <button id="clearButton" class="text-button" type="button">Limpiar todo</button>
+        </div>
+
+        <div class="editor-grid">
+          <section class="editor-panel" aria-labelledby="input-title">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">ORIGINAL</p>
+                <h2 id="input-title">Tu texto</h2>
+              </div>
+              <span id="wordCount" class="count">0 palabras</span>
+            </div>
+            <textarea id="sourceText" spellcheck="true" placeholder="Pega aquí una nota, un correo, apuntes de una reunión…&#10;&#10;Ejemplo:&#10;Reunión de proyecto&#10;Hemos acordado lanzar la prueba el viernes.&#10;- Ana prepara el contenido&#10;- Carlos valida las métricas"></textarea>
+            <div class="input-footer">
+              <span>⌘ / Ctrl + Enter para convertir</span>
+              <button id="convertButton" class="primary-button" type="button">Convertir <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="output-panel" aria-labelledby="output-title">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">RESULTADO</p>
+                <h2 id="output-title">Markdown listo</h2>
+              </div>
+              <div class="copy-actions">
+                <button id="copyTextButton" class="secondary-button" type="button" disabled>Copiar texto</button>
+                <button id="copyMarkdownButton" class="primary-button compact" type="button" disabled>Copiar Markdown</button>
+              </div>
+            </div>
+            <div id="outputContent" class="output-content empty" aria-live="polite">
+              <div class="empty-state">
+                <span class="empty-icon" aria-hidden="true">✦</span>
+                <p>Tu documento aparecerá aquí.</p>
+                <span>Detectaremos títulos, listas y párrafos para dejarlo listo para pegar.</span>
+              </div>
+            </div>
+            <div class="output-footer"><span id="outputStats">Aún no hay contenido</span><span>Markdown</span></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tips" aria-label="Cómo funciona">
+        <div><span>01</span><p>El texto no sale de este dispositivo.</p></div>
+        <div><span>02</span><p>Las listas y los títulos se detectan automáticamente.</p></div>
+        <div><span>03</span><p>Copia el resultado donde lo necesites.</p></div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
